@@ -1,0 +1,63 @@
+# Python
+
+**pycache**/
+*.py[cod]
+*.pyo
+
+# Virtual Environments
+
+venv/
+.venv/
+env/
+
+# VS Code
+
+.vscode/
+
+# IntelliJ
+
+.idea/
+
+# Environment Variables
+
+.env
+airflow/.env
+
+# Logs
+
+*.log
+
+# Spark
+
+spark-warehouse/
+metastore_db/
+checkpoint/
+
+# Hadoop
+
+hadoop/tmp/
+
+# Temporary Files
+
+tmp/
+temp/
+
+# Operating System
+
+.DS_Store
+Thumbs.db
+
+# Python Cache
+
+.pytest_cache/
+.mypy_cache/
+
+# Build
+
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+
+.ipynb_checkpoints/
