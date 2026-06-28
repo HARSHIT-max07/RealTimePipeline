@@ -82,8 +82,11 @@ parsed = df.selectExpr("CAST(value AS STRING)") \
 # ---------------------------------
 def write_to_postgres(batch_df, batch_id):
     try:
-        logger.info(f"Writing Batch {batch_id} to PostgreSQL")
+        row_count = batch_df.count()
 
+        logger.info(
+        f"Writing Batch {batch_id} | Rows: {row_count}"
+        )
         jdbc_url = f"jdbc:postgresql://{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
         batch_df.write \

@@ -1,6 +1,8 @@
 # Real-Time Clickstream Data Pipeline
 
-A production-style Real-Time Data Engineering project that simulates clickstream events, streams them through Apache Kafka, processes them using Apache Spark Structured Streaming, stores the processed data in PostgreSQL, and orchestrates workflows using Apache Airflow.
+A production-style Real-Time Data Engineering project that simulates, streams, processes, and stores large-scale clickstream data using Apache Kafka, PySpark Structured Streaming, PostgreSQL, Apache Airflow, and Docker.
+
+The pipeline was benchmarked with up to **1,000,000 streaming events**, achieving sustained throughput of approximately **4,592 events/sec** while validating end-to-end ingestion from Kafka to PostgreSQL.
 
 ---
 
@@ -8,7 +10,7 @@ A production-style Real-Time Data Engineering project that simulates clickstream
 
 This project demonstrates an end-to-end streaming data pipeline commonly used in modern data platforms.
 
-The pipeline simulates user clickstream activity, ingests events into Kafka, processes them in real time using Spark Structured Streaming, persists the processed records into PostgreSQL, and uses Apache Airflow for orchestration and workflow management.
+The pipeline simulates user clickstream activity, ingests events into Kafka, processes them in real time using Spark Structured Streaming, persists processed records into PostgreSQL, and uses Apache Airflow for orchestration and workflow management.
 
 ### Key Objectives
 
@@ -17,6 +19,7 @@ The pipeline simulates user clickstream activity, ingests events into Kafka, pro
 * Store processed records in PostgreSQL
 * Implement workflow orchestration using Apache Airflow
 * Demonstrate production-style project organization and logging
+* Benchmark and validate large-scale streaming workloads
 
 ---
 
@@ -84,6 +87,7 @@ RealTimePipeline/
 * Docker-based deployment
 * Logging and monitoring support
 * Production-style folder structure
+* Large-scale benchmark validation
 
 ---
 
@@ -112,6 +116,27 @@ RealTimePipeline/
 
 ---
 
+## Performance Benchmark
+
+The pipeline was benchmarked using progressively larger streaming workloads to evaluate scalability and throughput.
+
+| Events Processed | Processing Time | Throughput       |
+| ---------------- | --------------- | ---------------- |
+| 50,000           | 11.35 sec       | 4,406 events/sec |
+| 100,000          | 22.16 sec       | 4,513 events/sec |
+| 250,000          | 55.74 sec       | 4,485 events/sec |
+| 500,000          | 112.35 sec      | 4,450 events/sec |
+| 1,000,000        | 217.78 sec      | 4,592 events/sec |
+
+### Key Results
+
+* Successfully processed and validated 1,000,000+ streaming events.
+* Achieved sustained throughput of approximately 4,500+ events/sec.
+* Verified end-to-end ingestion from Kafka through Spark Structured Streaming into PostgreSQL.
+* Demonstrated consistent scalability across increasing workloads.
+
+---
+
 ## Project Screenshots
 
 ### Architecture Diagram
@@ -137,6 +162,14 @@ RealTimePipeline/
 ### PostgreSQL Data Verification
 
 ![PostgreSQL](screenshots/postgres_count.png)
+
+### 1 Million Event Benchmark
+
+![Benchmark](screenshots/benchmark_1m_events.png)
+
+### PostgreSQL Validation (1M Events)
+
+![PostgreSQL Validation](screenshots/postgres_validation_1m.png)
 
 ### Apache Airflow Dashboard
 
@@ -182,9 +215,12 @@ docker compose up -d
 ## Database Verification
 
 ```sql
-SELECT COUNT(*) FROM clickstream_data;
+SELECT COUNT(*) AS total_events
+FROM clickstream_data;
 
-SELECT * FROM clickstream_data LIMIT 10;
+SELECT *
+FROM clickstream_data
+LIMIT 10;
 ```
 
 ---
@@ -202,6 +238,7 @@ SELECT * FROM clickstream_data LIMIT 10;
 * Data Pipeline Development
 * SQL
 * JSON Processing
+* Streaming Analytics
 * Data Engineering Fundamentals
 
 ---
